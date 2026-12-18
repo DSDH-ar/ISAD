@@ -1,0 +1,103 @@
+/* A6 本地演示模式全链路测试
+   模拟浏览器 localStorage，验证：发题 -> 答卷 -> 统计，全程不依赖云端。
+   运行：node 05-实施成果/tests/test-local-demo.js
+*/
+"use strict";
+var fs = require("fs");
+var vm = require("vm");
+var path = require("path");
+
+var pass = 0, fail = 0;
+function ok(name, cond){ if(cond){ pass++; console.log("  ✓ " + name); } else { fail++; console.log("  ✗ " + name); } }
+
+// 模拟 localStorage
+function makeStorage(){
+  var m = {};
+  return {
+    getItem: function(k){ return Object.prototype.hasOwnProperty.call(m,k) ? m[k] : null; },
+    setItem: function(k,v){ m[k] = String(v); },
+    removeItem: function(k){ delete m[k]; },
+    clear: function(){ m = {}; }
+  };
+}
+
+var storage = makeStorage();
+var listeners = {};
+var sandbox = {
+  console: console,
+  localStorage: storage,
+  location: { search: "" },     // 无 ?cloud=1 => 本地演示模式开启
+  setTimeout: setTimeout,
+  clearTimeout: clearTimeout,
+  document: {
+    visibilityState: "visible",
+    addEventListener: function(t, fn){ listeners[t] = fn; },
+    removeEventListener: function(t){ delete listeners[t]; },
+    head: { appendChild: function(){} },
+    createElement: function(){ return { setAttribute:function(){}, onload:null, onerror:null }; }
+  },
+  navigator: {},
+  URLSearchParams: URLSearchParams,
+  Promise: Promise,
+  JSON: JSON,
+  Date: Date,
+  Math: Math,
+  Uint8Array: Uint8Array
+};
+sandbox.window = sandbox;
+sandbox.self = sandbox;
+vm.createContext(sandbox);
+
+var src = fs.readFileSync(path.join(__dirname, "..", "..", "classflow-cloud.js"), "utf8");
+vm.runInContext(src, sandbox);
+
+var CF = sandbox.window.ClassFlowCloud;
+console.log("=== A6 本地演示模式全链路测试 ===");
+ok("默认进入本地演示模式（无云端授权也能用）", CF.isLocalDemo() === true);
+
+// 进入教师身份并发布题目
+CF.setIdentity("teacher", "TEST", "演示教师");
+CF.resetLocalDemo();
+
+CF.publishQuestion({stem:"可行性分析属于哪个阶段？", options:["规划阶段","需求分析阶段","总体设计阶段","系统实施阶段"], answer_index:"0"}).then(function(qrows){
+  var q = qrows[0];
+  ok("教师发布题目成功（无需云端）", !!q && !!q.id);
+  ok("题目带正确答案索引（供统计算正确率）", q && q.answer_index === 0);
+
+  return CF.fetchQuestions(0).then(function(qs){
+    ok("拉取到刚发布的题目", qs.length === 1 && String(qs[0].id) === String(q.id));
+    return q.id;
+  });
+}).then(function(qid){
+  // 三名学生作答：A、A、C
+  return CF.submitAnswer(qid, 0)
+    .then(function(){ return CF.submitAnswer(qid, 0); })
+    .then(function(){ return CF.submitAnswer(qid, 2); })
+    .then(function(){ return qid; });
+}).then(function(qid){
+  return CF.fetchAnswers(qid).then(function(rows){
+    ok("记录 3 份答卷", rows.length === 3);
+    var counts = [0,0,0,0];
+    rows.forEach(function(r){ if(r.choice >= 0 && r.choice < 4) counts[r.choice]++; });
+    ok("选项统计正确（A=2, C=1）", counts[0] === 2 && counts[2] === 1);
+    ok("正确率可计算（2/3 = 67%）", Math.round(counts[0]*100/rows.length) === 67);
+  });
+}).then(function(){
+  // 弹幕
+  return CF.sendDanmaku("本地演示弹幕").then(function(){
+    return CF.fetchDanmaku(0);
+  }).then(function(rows){
+    ok("弹幕本地发送并拉取成功", rows.length >= 1 && rows[rows.length-1].content === "本地演示弹幕");
+  });
+}).then(function(){
+  CF.resetLocalDemo();
+  return CF.fetchQuestions(0).then(function(qs){
+    ok("resetLocalDemo 清空数据生效", qs.length === 0);
+  });
+}).then(function(){
+  console.log("\n结果: " + pass + " 通过, " + fail + " 失败");
+  process.exit(fail ? 1 : 0);
+}).catch(function(err){
+  console.error("测试异常:", err && err.stack || err);
+  process.exit(1);
+});
