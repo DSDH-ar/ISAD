@@ -1,12 +1,93 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0; url=html%E6%95%99%E6%9D%90/index.html">
-  <title>《信息系统分析与设计》数字教材</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>期末上机成果 · 信息系统分析与设计</title>
+<style>
+  :root { --bg:#f5f7fb; --card:#fff; --ink:#1f2d3d; --sub:#5b6b7f; --accent:#2b5797; --line:#e2e8f0; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,"Microsoft YaHei",Segoe UI,sans-serif; line-height:1.6; }
+  .wrap { max-width:960px; margin:0 auto; padding:32px 20px 60px; }
+  header { background:linear-gradient(120deg,#2b5797,#4a7fc1); color:#fff;
+    border-radius:14px; padding:28px 30px; margin-bottom:26px; }
+  header h1 { margin:0 0 8px; font-size:26px; }
+  header p { margin:4px 0; opacity:.92; }
+  .tag { display:inline-block; background:rgba(255,255,255,.2); border-radius:20px;
+    padding:2px 12px; font-size:13px; margin:6px 6px 0 0; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:16px; }
+  a.card { display:block; text-decoration:none; background:var(--card); color:var(--ink);
+    border:1px solid var(--line); border-radius:12px; padding:18px 20px;
+    transition:.18s; box-shadow:0 1px 4px rgba(20,40,80,.05); }
+  a.card:hover { transform:translateY(-3px); border-color:var(--accent);
+    box-shadow:0 8px 20px rgba(43,87,151,.14); }
+  .no { display:inline-block; background:var(--accent); color:#fff; font-size:12px;
+    border-radius:6px; padding:1px 8px; margin-bottom:8px; }
+  .card h2 { margin:0 0 6px; font-size:17px; }
+  .card p { margin:0; color:var(--sub); font-size:13px; }
+  .foot { margin-top:28px; color:var(--sub); font-size:13px; text-align:center; }
+  code { background:#eef2f8; padding:1px 6px; border-radius:4px; font-size:12px; }
+  a.demo { display:flex; align-items:center; gap:14px; text-decoration:none; color:#fff;
+    background:linear-gradient(120deg,#1f8a5b,#37b27a); border-radius:12px;
+    padding:16px 20px; margin-bottom:22px; box-shadow:0 4px 14px rgba(31,138,91,.2); transition:.18s; }
+  a.demo:hover { filter:brightness(1.06); transform:translateY(-2px); }
+  .demo-icon { font-size:24px; }
+  .demo-text strong { font-size:16px; display:block; }
+  .demo-text small { opacity:.92; font-size:13px; }
+</style>
 </head>
 <body>
-  <p>正在打开数字教材；如果没有自动跳转，请<a href="html%E6%95%99%E6%9D%90/index.html">点击这里</a>。</p>
+<div class="wrap">
+  <header>
+    <h1>《信息系统分析与设计》期末上机成果</h1>
+    <p>账号：soydgjus　·　选题：课堂数据仓（方向1）+ 公平考核增强（方向2）</p>
+    <p>交付物 D1–D8 · 完整设计与实施证据</p>
+    <div>
+      <span class="tag">数据完整入仓</span>
+      <span class="tag">公平考核增强</span>
+      <span class="tag">13 条自动化用例通过</span>
+    </div>
+  </header>
+
+  <a class="demo" href="html教材/index.html">
+    <span class="demo-icon">▶</span>
+    <span class="demo-text"><strong>打开课堂互动原型（数字教材）</strong><small>导名单 / 发弹幕 / 发题 / 答题 / 看统计 —— 五类主线现场演示入口</small></span>
+  </a>
+
+  <div class="grid">
+    <a class="card" href="https://github.com/soydgjus/ISAD/blob/main/01-%E8%A7%84%E5%88%92%E4%B8%8E%E5%8F%AF%E8%A1%8C%E6%80%A7.md">
+      <span class="no">D1</span><h2>规划与可行性</h2>
+      <p>5 个痛点、MoSCoW、四维可行性、风险与里程碑</p></a>
+    <a class="card" href="https://github.com/soydgjus/ISAD/blob/main/02-%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90.md">
+      <span class="no">D2</span><h2>需求分析</h2>
+      <p>13 用例、6 用户故事、FR/NFR、追踪矩阵</p></a>
+    <a class="card" href="https://github.com/soydgjus/ISAD/blob/main/03-%E6%80%BB%E4%BD%93%E8%AE%BE%E8%AE%A1.md">
+      <span class="no">D3</span><h2>总体设计</h2>
+      <p>架构图、模块图、技术论证、接口清单</p></a>
+    <a class="card" href="https://github.com/soydgjus/ISAD/blob/main/04-%E8%AF%A6%E7%BB%86%E8%AE%BE%E8%AE%A1.md">
+      <span class="no">D4</span><h2>详细设计</h2>
+      <p>ER 图 / DDL、时序图、界面状态图、安全与公平设计</p></a>
+    <a class="card" href="https://github.com/soydgjus/ISAD/blob/main/05-%E5%AE%9E%E6%96%BD%E6%88%90%E6%9E%9C%E8%AF%B4%E6%98%8E.md">
+      <span class="no">D5</span><h2>实施成果</h2>
+      <p>A1 名单健壮性 + A3 身份安全，附可运行代码补丁</p></a>
+    <a class="card" href="https://github.com/soydgjus/ISAD/blob/main/06-%E6%B5%8B%E8%AF%95%E6%8A%A5%E5%91%8A.md">
+      <span class="no">D6</span><h2>测试报告</h2>
+      <p>功能/回归/缺陷报告，13 条自动化用例全通过</p></a>
+    <a class="card" href="https://github.com/soydgjus/ISAD/blob/main/07-%E9%83%A8%E7%BD%B2%E4%BA%A4%E4%BB%98.md">
+      <span class="no">D7</span><h2>部署交付</h2>
+      <p>交付流程、回滚方案、运维监控、项目管理</p></a>
+    <a class="card" href="https://github.com/soydgjus/ISAD/blob/main/08-AI%E4%BA%A4%E4%BA%92%E8%BF%87%E7%A8%8B%E8%AF%81%E6%98%8E.md">
+      <span class="no">D8</span><h2>AI 交互过程证明</h2>
+      <p>人机分工、采纳与弃用、生成内容核验记录</p></a>
+    <a class="card" href="https://github.com/soydgjus/ISAD/blob/main/CHANGELOG.md">
+      <span class="no">附</span><h2>变更日志</h2>
+      <p>语义化 commit 与逐项改动记录</p></a>
+    <a class="card" href="https://github.com/soydgjus/ISAD/blob/main/%E7%8E%B0%E5%9C%BA%E6%BC%94%E7%A4%BA%E8%84%9A%E6%9C%AC.md">
+      <span class="no">附</span><h2>现场演示脚本</h2>
+      <p>演示动线、讲解稿、追问速查表</p></a>
+  </div>
+  <p class="foot">本页为期末上机成果入口；绿色按钮进入课堂互动原型，点击任意卡片查看对应交付物。</p>
+</div>
 </body>
 </html>
